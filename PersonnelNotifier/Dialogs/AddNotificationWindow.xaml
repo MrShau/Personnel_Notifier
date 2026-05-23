@@ -1,0 +1,134 @@
+<Window x:Class="PersonnelNotifier.Dialogs.AddNotificationWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Создание уведомления"
+        Height="580" Width="600"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="64"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" Background="White"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+            <TextBlock Text="✉  Создание уведомления" Margin="24,0"
+                       VerticalAlignment="Center"
+                       FontSize="16" FontFamily="Segoe UI Semibold"
+                       Foreground="{StaticResource TextPrimaryBrush}"/>
+        </Border>
+
+        <!-- Форма -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,20,24,0">
+
+                <!-- Тема -->
+                <StackPanel Margin="0,0,0,16">
+                    <TextBlock Text="Тема письма *" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="TbTitle" Style="{StaticResource ModernTextBox}"
+                             Text="Приглашение на плановое совещание"/>
+                </StackPanel>
+
+                <!-- Категория + Приоритет -->
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Категория *" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox Style="{StaticResource ModernComboBox}" SelectedIndex="0">
+                            <ComboBoxItem Content="Общее"/>
+                            <ComboBoxItem Content="Приказ"/>
+                            <ComboBoxItem Content="Напоминание"/>
+                            <ComboBoxItem Content="Техническое"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Приоритет" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox Style="{StaticResource ModernComboBox}" SelectedIndex="1">
+                            <ComboBoxItem Content="Низкий"/>
+                            <ComboBoxItem Content="Обычный"/>
+                            <ComboBoxItem Content="Высокий"/>
+                        </ComboBox>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Текст -->
+                <StackPanel Margin="0,0,0,16">
+                    <TextBlock Text="Текст уведомления *" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="TbBody" Style="{StaticResource ModernTextBoxMulti}"
+                             Height="110"
+                             Text="Уважаемые коллеги!&#x0a;&#x0a;Приглашаем вас на плановое совещание, которое состоится 22 мая 2026 года в 10:00 в конференц-зале № 2 (3 этаж).&#x0a;&#x0a;Просим подтвердить участие."/>
+                </StackPanel>
+
+                <!-- Получатели -->
+                <TextBlock Text="ПОЛУЧАТЕЛИ" Style="{StaticResource FieldLabel}"
+                           FontSize="11" Margin="0,0,0,12"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <RadioButton x:Name="RbAll" Content="Все сотрудники" IsChecked="True"
+                                 FontFamily="Segoe UI" FontSize="13" Margin="0,0,20,0"
+                                 Checked="RecipientType_Changed"/>
+                    <RadioButton x:Name="RbDept" Content="Подразделение" FontFamily="Segoe UI"
+                                 FontSize="13" Margin="0,0,20,0" Checked="RecipientType_Changed"/>
+                    <RadioButton x:Name="RbEmp" Content="Сотрудник" FontFamily="Segoe UI"
+                                 FontSize="13" Checked="RecipientType_Changed"/>
+                </StackPanel>
+                <ComboBox x:Name="CbRecipient" Style="{StaticResource ModernComboBox}"
+                          Visibility="Collapsed" Margin="0,0,0,16"
+                          HorizontalAlignment="Left" Width="260">
+                    <ComboBoxItem Content="ИТ-отдел"/>
+                    <ComboBoxItem Content="HR-отдел"/>
+                    <ComboBoxItem Content="Бухгалтерия"/>
+                </ComboBox>
+
+                <!-- Расписание -->
+                <TextBlock Text="РАСПИСАНИЕ ОТПРАВКИ" Style="{StaticResource FieldLabel}"
+                           FontSize="11" Margin="0,0,0,12"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                    <RadioButton x:Name="RbOnce" Content="Разово" IsChecked="True"
+                                 FontFamily="Segoe UI" FontSize="13" Margin="0,0,20,0"
+                                 Checked="ScheduleType_Changed"/>
+                    <RadioButton x:Name="RbDaily" Content="Ежедневно" FontFamily="Segoe UI"
+                                 FontSize="13" Margin="0,0,20,0" Checked="ScheduleType_Changed"/>
+                    <RadioButton x:Name="RbWeekly" Content="Еженедельно" FontFamily="Segoe UI"
+                                 FontSize="13" Checked="ScheduleType_Changed"/>
+                </StackPanel>
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="160"/>
+                        <ColumnDefinition Width="20"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="110"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Дата:" Style="{StaticResource FieldLabel}"
+                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBox x:Name="TbDate" Grid.Column="1"
+                             Style="{StaticResource ModernTextBox}" Text="22.05.2026"/>
+                    <TextBlock Grid.Column="3" Text="Время:" Style="{StaticResource FieldLabel}"
+                               VerticalAlignment="Center" Margin="0,0,8,0"/>
+                    <TextBox x:Name="TbTime" Grid.Column="4"
+                             Style="{StaticResource ModernTextBox}" Text="09:00"/>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопки -->
+        <Border Grid.Row="2" Background="White"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                        VerticalAlignment="Center" Margin="24,0">
+                <Button Content="Отмена" Style="{StaticResource SecondaryButton}"
+                        Width="100" Click="BtnCancel_Click" Margin="0,0,8,0"/>
+                <Button Content="💾  Сохранить и запустить" Style="{StaticResource PrimaryButton}"
+                        Width="190" Click="BtnSave_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

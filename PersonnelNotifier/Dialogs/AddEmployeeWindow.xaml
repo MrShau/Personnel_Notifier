@@ -1,0 +1,131 @@
+<Window x:Class="PersonnelNotifier.Dialogs.AddEmployeeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавление сотрудника"
+        Height="520" Width="560"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="64"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" Background="White"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal" Margin="24,0" VerticalAlignment="Center">
+                <TextBlock x:Name="TbDialogTitle" Text="👤  Добавление сотрудника"
+                           FontSize="16" FontFamily="Segoe UI Semibold"
+                           Foreground="{StaticResource TextPrimaryBrush}"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Форма -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,20,24,0">
+
+                <!-- ФИО -->
+                <TextBlock Text="ПЕРСОНАЛЬНЫЕ ДАННЫЕ" Style="{StaticResource FieldLabel}"
+                           FontSize="11"  Margin="0,0,0,12"/>
+
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Фамилия *" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="TbLastName" Style="{StaticResource ModernTextBox}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Имя *" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="TbFirstName" Style="{StaticResource ModernTextBox}"/>
+                    </StackPanel>
+                    <StackPanel Grid.Column="4">
+                        <TextBlock Text="Отчество" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="TbMiddleName" Style="{StaticResource ModernTextBox}"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Подразделение + Должность -->
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Подразделение *" Style="{StaticResource FieldLabel}"/>
+                        <ComboBox x:Name="CbDept" Style="{StaticResource ModernComboBox}">
+                            <ComboBoxItem Content="ИТ-отдел"/>
+                            <ComboBoxItem Content="HR-отдел"/>
+                            <ComboBoxItem Content="Бухгалтерия"/>
+                            <ComboBoxItem Content="Юридический отдел"/>
+                            <ComboBoxItem Content="Отдел продаж"/>
+                        </ComboBox>
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Должность *" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="TbPosition" Style="{StaticResource ModernTextBox}"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Контакты -->
+                <TextBlock Text="КОНТАКТНАЯ ИНФОРМАЦИЯ" Style="{StaticResource FieldLabel}"
+                           FontSize="11" Margin="0,4,0,12"/>
+
+                <Grid Margin="0,0,0,16">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <StackPanel Grid.Column="0">
+                        <TextBlock Text="Email *" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="TbEmail" Style="{StaticResource ModernTextBox}"
+                                 Text="" />
+                    </StackPanel>
+                    <StackPanel Grid.Column="2">
+                        <TextBlock Text="Телефон" Style="{StaticResource FieldLabel}"/>
+                        <TextBox x:Name="TbPhone" Style="{StaticResource ModernTextBox}"
+                                 Text="+7 (___) ___-__-__"/>
+                    </StackPanel>
+                </Grid>
+
+                <!-- Дата приёма -->
+                <StackPanel Margin="0,0,0,16">
+                    <TextBlock Text="Дата приёма на работу *" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="TbHireDate" Style="{StaticResource ModernTextBox}"
+                             Text="21.05.2026" Width="200" HorizontalAlignment="Left"/>
+                </StackPanel>
+
+                <!-- Подсказка -->
+                <Border Background="{StaticResource PrimaryLightBrush}"
+                        BorderBrush="#BFDBFE" BorderThickness="1"
+                        CornerRadius="6" Padding="12,8" Margin="0,0,0,4">
+                    <TextBlock FontSize="12" Foreground="#1D4ED8" TextWrapping="Wrap">
+                        * — поля обязательны для заполнения. Email должен быть уникальным в системе.
+                    </TextBlock>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Кнопки -->
+        <Border Grid.Row="2" Background="White"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                        VerticalAlignment="Center" Margin="24,0">
+                <Button Content="Отмена" Style="{StaticResource SecondaryButton}"
+                        Width="100" Click="BtnCancel_Click" Margin="0,0,8,0"/>
+                <Button Content="💾  Сохранить" Style="{StaticResource PrimaryButton}"
+                        Width="130" Click="BtnSave_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

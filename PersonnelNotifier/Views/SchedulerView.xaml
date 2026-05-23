@@ -1,0 +1,117 @@
+<UserControl x:Class="PersonnelNotifier.Views.SchedulerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Background="{StaticResource BackgroundBrush}">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Статистика -->
+        <Grid Grid.Row="0" Margin="0,0,0,20">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="Всего задач" Style="{StaticResource FieldLabel}"/>
+                    <TextBlock Text="6" FontSize="28" FontFamily="Segoe UI Semibold"
+                               Foreground="{StaticResource TextPrimaryBrush}"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{StaticResource Card}" Margin="4,0">
+                <StackPanel>
+                    <TextBlock Text="Активных" Style="{StaticResource FieldLabel}"/>
+                    <TextBlock Text="5" FontSize="28" FontFamily="Segoe UI Semibold"
+                               Foreground="{StaticResource SuccessBrush}"/>
+                </StackPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{StaticResource Card}" Margin="8,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Выполненных" Style="{StaticResource FieldLabel}"/>
+                    <TextBlock Text="1" FontSize="28" FontFamily="Segoe UI Semibold"
+                               Foreground="{StaticResource TextSecondaryBrush}"/>
+                </StackPanel>
+            </Border>
+        </Grid>
+
+        <!-- Панель инструментов -->
+        <Grid Grid.Row="1" Margin="0,0,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ComboBox Grid.Column="0" Style="{StaticResource ModernComboBox}"
+                      SelectedIndex="0" Margin="0,0,10,0">
+                <ComboBoxItem Content="Все задачи"/>
+                <ComboBoxItem Content="Только активные"/>
+                <ComboBoxItem Content="Выполненные"/>
+            </ComboBox>
+            <Button Grid.Column="1" Content="+ Новая задача"
+                    Style="{StaticResource PrimaryButton}"
+                    Click="BtnNewTask_Click" Margin="0,0,8,0"/>
+            <Button Grid.Column="2" Content="⏸ Приостановить"
+                    Style="{StaticResource SecondaryButton}"
+                    x:Name="BtnPause" IsEnabled="False" Margin="0,0,8,0"/>
+            <Button Grid.Column="3" Content="🗑 Удалить"
+                    Style="{StaticResource DangerButton}"
+                    x:Name="BtnDeleteTask" IsEnabled="False"/>
+        </Grid>
+
+        <!-- Таблица задач -->
+        <Border Grid.Row="2" Style="{StaticResource Card}" Padding="0">
+            <DataGrid x:Name="DgTasks" SelectionChanged="DgTasks_SelectionChanged">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="№"              Binding="{Binding ScheduleID}"       Width="50"/>
+                    <DataGridTextColumn Header="Уведомление"    Binding="{Binding NotificationTitle}" Width="*"/>
+                    <DataGridTextColumn Header="Получатели"     Binding="{Binding RecipientType}"    Width="140"/>
+                    <DataGridTextColumn Header="Кому"           Binding="{Binding Recipient}"        Width="130"/>
+                    <DataGridTextColumn Header="Тип"            Binding="{Binding ScheduleType}"     Width="110"/>
+                    <DataGridTextColumn Header="Выполнить"      Binding="{Binding ExecuteAt}"        Width="150"/>
+                    <DataGridTextColumn Header="Последний запуск" Binding="{Binding LastExecuted}"   Width="150"/>
+                    <DataGridTemplateColumn Header="Статус" Width="110">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Border CornerRadius="12" Padding="8,3" HorizontalAlignment="Left">
+                                    <Border.Style>
+                                        <Style TargetType="Border">
+                                            <Setter Property="Background" Value="{StaticResource SuccessLightBrush}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Status}" Value="Выполнена">
+                                                    <Setter Property="Background" Value="#F1F5F9"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock Text="{Binding Status}" FontSize="12" FontFamily="Segoe UI Semibold">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{StaticResource SuccessBrush}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding Status}" Value="Выполнена">
+                                                        <Setter Property="Foreground" Value="{StaticResource TextSecondaryBrush}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </Border>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Border>
+
+        <TextBlock Grid.Row="3" Margin="0,12,0,0" FontSize="12"
+                   Foreground="{StaticResource TextSecondaryBrush}"
+                   Text="Планировщик проверяет задачи каждые 60 секунд  •  Фоновый поток запущен"/>
+    </Grid>
+</UserControl>

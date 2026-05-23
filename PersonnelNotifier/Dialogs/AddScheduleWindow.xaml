@@ -1,0 +1,116 @@
+<Window x:Class="PersonnelNotifier.Dialogs.AddScheduleWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Новая задача расписания"
+        Height="480" Width="560"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="CanResize"
+        Background="{StaticResource BackgroundBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="56"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="64"/>
+        </Grid.RowDefinitions>
+
+        <!-- Заголовок -->
+        <Border Grid.Row="0" Background="White"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1">
+            <TextBlock Text="🕐  Новая задача расписания" Margin="24,0"
+                       VerticalAlignment="Center"
+                       FontSize="16" FontFamily="Segoe UI Semibold"
+                       Foreground="{StaticResource TextPrimaryBrush}"/>
+        </Border>
+
+        <!-- Форма -->
+        <StackPanel Grid.Row="1" Margin="24,20,24,0">
+
+            <!-- Шаблон уведомления -->
+            <StackPanel Margin="0,0,0,16">
+                <TextBlock Text="Шаблон уведомления *" Style="{StaticResource FieldLabel}"/>
+                <ComboBox Style="{StaticResource ModernComboBox}" SelectedIndex="0">
+                    <ComboBoxItem Content="Приглашение на плановое совещание"/>
+                    <ComboBoxItem Content="Приказ № 14 об отпусках"/>
+                    <ComboBoxItem Content="Напоминание: сдача отчёта"/>
+                    <ComboBoxItem Content="Техническое обслуживание серверов"/>
+                    <ComboBoxItem Content="Еженедельный дайджест"/>
+                </ComboBox>
+            </StackPanel>
+
+            <!-- Получатели -->
+            <StackPanel Margin="0,0,0,16">
+                <TextBlock Text="Получатели *" Style="{StaticResource FieldLabel}"/>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <RadioButton x:Name="RbAll" Content="Все сотрудники" IsChecked="True"
+                                 FontFamily="Segoe UI" FontSize="13" Margin="0,0,20,0"
+                                 Checked="RecipientType_Changed"/>
+                    <RadioButton x:Name="RbDept" Content="Подразделение" FontFamily="Segoe UI"
+                                 FontSize="13" Margin="0,0,20,0" Checked="RecipientType_Changed"/>
+                    <RadioButton x:Name="RbEmp" Content="Сотрудник" FontFamily="Segoe UI"
+                                 FontSize="13" Checked="RecipientType_Changed"/>
+                </StackPanel>
+                <ComboBox x:Name="CbRecipient" Style="{StaticResource ModernComboBox}"
+                          Visibility="Collapsed" HorizontalAlignment="Left" Width="280">
+                    <ComboBoxItem Content="ИТ-отдел"/>
+                    <ComboBoxItem Content="HR-отдел"/>
+                    <ComboBoxItem Content="Бухгалтерия"/>
+                </ComboBox>
+            </StackPanel>
+
+            <!-- Тип расписания -->
+            <StackPanel Margin="0,0,0,16">
+                <TextBlock Text="Периодичность *" Style="{StaticResource FieldLabel}"/>
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton x:Name="RbOnce" Content="Разово" IsChecked="True"
+                                 FontFamily="Segoe UI" FontSize="13" Margin="0,0,20,0"
+                                 Checked="ScheduleType_Changed"/>
+                    <RadioButton x:Name="RbDaily" Content="Ежедневно" FontFamily="Segoe UI"
+                                 FontSize="13" Margin="0,0,20,0" Checked="ScheduleType_Changed"/>
+                    <RadioButton x:Name="RbWeekly" Content="Еженедельно" FontFamily="Segoe UI"
+                                 FontSize="13" Margin="0,0,20,0" Checked="ScheduleType_Changed"/>
+                    <RadioButton x:Name="RbMonthly" Content="Ежемесячно" FontFamily="Segoe UI"
+                                 FontSize="13" Checked="ScheduleType_Changed"/>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Дата/время -->
+            <Grid Margin="0,0,0,16">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="12"/>
+                    <ColumnDefinition Width="130"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                    <TextBlock x:Name="LblDate" Text="Дата выполнения *" Style="{StaticResource FieldLabel}"/>
+                    <TextBox x:Name="TbDate" Style="{StaticResource ModernTextBox}" Text="22.05.2026"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                    <TextBlock Text="Время *" Style="{StaticResource FieldLabel}"/>
+                    <TextBox Style="{StaticResource ModernTextBox}" Text="09:00"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Инфо-блок -->
+            <Border Background="{StaticResource WarningLightBrush}"
+                    BorderBrush="#FDE68A" BorderThickness="1"
+                    CornerRadius="6" Padding="12,8">
+                <TextBlock FontSize="12" Foreground="#92400E" TextWrapping="Wrap">
+                    ℹ  Планировщик проверяет задачи каждые 60 секунд. После сохранения
+                    задача будет автоматически выполнена в указанное время.
+                </TextBlock>
+            </Border>
+        </StackPanel>
+
+        <!-- Кнопки -->
+        <Border Grid.Row="2" Background="White"
+                BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,1,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"
+                        VerticalAlignment="Center" Margin="24,0">
+                <Button Content="Отмена" Style="{StaticResource SecondaryButton}"
+                        Width="100" Click="BtnCancel_Click" Margin="0,0,8,0"/>
+                <Button Content="✓  Создать задачу" Style="{StaticResource SuccessButton}"
+                        Width="150" Click="BtnSave_Click"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
